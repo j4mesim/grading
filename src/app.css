@@ -1,0 +1,156 @@
+/* ── Reset ─────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* ── Design tokens ─────────────────────────────────────────── */
+
+:root {
+	--accent: #6366f1;
+	--accent-dark: #4f46e5;
+	--accent-light: #c7d2fe;
+
+	--score-0: #ef4444;
+	--score-1: #f59e0b;
+	--score-2: #22c55e;
+	--bg-score-0: #fef2f2;
+	--bg-score-1: #fffbeb;
+	--bg-score-2: #f0fdf4;
+
+	--gray-100: #f3f4f6;
+	--gray-200: #e5e7eb;
+	--gray-400: #9ca3af;
+	--gray-500: #6b7280;
+	--gray-900: #111827;
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+	background: var(--gray-100);
+	color: var(--gray-900);
+	min-height: 100dvh;
+}
+
+/* ── Layout primitives ─────────────────────────────────────── */
+
+.page {
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	max-width: 480px;
+	margin: 0 auto;
+}
+
+.content {
+	flex: 1;
+	padding: 16px;
+	overflow-y: auto;
+	padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+/* ── Shared typography ─────────────────────────────────────── */
+
+.section-title {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+	color: var(--gray-400);
+	margin-bottom: 8px;
+	margin-top: 4px;
+}
+
+/* Student name appears in grading list, summary breakdown, and roster */
+.student-name {
+	flex: 1;
+	font-size: 15px;
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--gray-900);
+}
+
+/* ── Shared inputs ─────────────────────────────────────────── */
+
+/* Used in HomeView (assignment name) and RosterView (add student) */
+.name-input {
+	width: 100%;
+	height: 48px;
+	border: 1.5px solid var(--gray-200);
+	border-radius: 10px;
+	padding: 0 14px;
+	font-size: 16px; /* 16px prevents iOS auto-zoom */
+	font-family: inherit;
+	color: var(--gray-900);
+	background: white;
+	outline: none;
+	transition: border-color 0.15s;
+}
+
+.name-input:focus {
+	border-color: var(--accent);
+}
+
+/* ── Shared buttons ────────────────────────────────────────── */
+
+/* Primary action button — used in HomeView, GradeView, ResumeCard */
+.primary-btn {
+	width: 100%;
+	height: 50px;
+	background: var(--accent);
+	color: white;
+	border: none;
+	border-radius: 12px;
+	font-size: 16px;
+	font-weight: 600;
+	cursor: pointer;
+	font-family: inherit;
+	transition:
+		background 0.15s,
+		transform 0.1s;
+}
+
+.primary-btn:hover:not(:disabled) {
+	background: var(--accent-dark);
+}
+
+.primary-btn:active:not(:disabled) {
+	transform: scale(0.98);
+}
+
+.primary-btn:disabled {
+	background: var(--accent-light);
+	cursor: default;
+}
+
+/* Ghost nav button — back links and header actions */
+.text-btn {
+	background: none;
+	border: none;
+	font-size: 15px;
+	color: var(--accent);
+	font-weight: 500;
+	cursor: pointer;
+	padding: 6px 0;
+	white-space: nowrap;
+	font-family: inherit;
+}
+
+/* ── Misc shared ───────────────────────────────────────────── */
+
+.empty-state {
+	text-align: center;
+	color: var(--gray-400);
+	font-size: 15px;
+	margin-top: 48px;
+	line-height: 1.5;
+}
