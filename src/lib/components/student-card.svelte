@@ -10,14 +10,14 @@
 	let bg = $derived(scoreBg(score, maxScore));
 	let buttons = $derived(Array.from({ length: maxScore + 1 }, (_, i) => i));
 
-	function increment() {
-		if (score === null) store.setGrade(student, 0);
-		else if (score < maxScore) store.setGrade(student, score + 1);
-	}
-
-	function decrement() {
-		if (score === null || score === 0) return;
-		store.setGrade(student, score - 1);
+	function handleInput(e: Event) {
+		const raw = (e.target as HTMLInputElement).value;
+		if (raw === '') {
+			store.setGrade(student, null);
+			return;
+		}
+		const val = parseInt(raw);
+		if (!isNaN(val)) store.setGrade(student, Math.min(maxScore, Math.max(0, val)));
 	}
 </script>
 
@@ -38,10 +38,19 @@
 			{/each}
 		</div>
 	{:else}
-		<div class="stepper">
-			<button class="step" onclick={decrement} disabled={score === null || score === 0}>−</button>
-			<span class="step-val" class:ungraded={score === null}>{score ?? '—'}</span>
-			<button class="step" onclick={increment} disabled={score === maxScore}>+</button>
+		<div class="score-input-wrap">
+			<input
+				class="score-input"
+				type="number"
+				inputmode="numeric"
+				min="0"
+				max={maxScore}
+				value={score ?? ''}
+				placeholder="—"
+				oninput={handleInput}
+				onfocus={(e) => (e.target as HTMLInputElement).select()}
+			/>
+			<span class="score-max">/ {maxScore}</span>
 		</div>
 	{/if}
 </div>
@@ -92,49 +101,45 @@
 		color: white;
 	}
 
-	.stepper {
+	.score-input-wrap {
 		display: flex;
 		align-items: center;
 		gap: 6px;
 		flex-shrink: 0;
 	}
 
-	.step {
-		width: 40px;
+	.score-input {
+		width: 62px;
 		height: 40px;
 		border: 1.5px solid var(--gray-200);
 		border-radius: 9px;
-		background: white;
-		font-size: 20px;
-		font-weight: 400;
-		color: var(--gray-500);
-		cursor: pointer;
-		transition: all 0.1s;
-		font-family: inherit;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
-	.step:disabled {
-		color: var(--gray-200);
-		cursor: default;
-	}
-
-	.step:not(:disabled):active {
-		transform: scale(0.9);
-		background: var(--gray-100);
-	}
-
-	.step-val {
-		min-width: 44px;
-		text-align: center;
-		font-size: 17px;
+		padding: 0 8px;
+		font-size: 16px;
 		font-weight: 700;
+		font-family: inherit;
 		color: var(--gray-900);
+		text-align: center;
+		outline: none;
+		background: white;
+		transition: border-color 0.15s;
+		/* hide browser spinner arrows */
+		appearance: textfield;
+		-moz-appearance: textfield;
 	}
 
-	.step-val.ungraded {
+	.score-input::-webkit-outer-spin-button,
+	.score-input::-webkit-inner-spin-button {
+		-webkit-appearance: none;
+	}
+
+	.score-input:focus {
+		border-color: var(--accent);
+	}
+
+	.score-max {
+		font-size: 14px;
 		color: var(--gray-400);
+		font-weight: 500;
+		white-space: nowrap;
 	}
 </style>
