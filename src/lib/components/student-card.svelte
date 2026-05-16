@@ -11,13 +11,17 @@
 	let buttons = $derived(Array.from({ length: maxScore + 1 }, (_, i) => i));
 
 	function handleInput(e: Event) {
-		const raw = (e.target as HTMLInputElement).value;
-		if (raw === '') {
+		const input = e.target as HTMLInputElement;
+		if (input.value === '') {
 			store.setGrade(student, null);
 			return;
 		}
-		const val = parseInt(raw);
-		if (!isNaN(val)) store.setGrade(student, Math.min(maxScore, Math.max(0, val)));
+		const val = parseInt(input.value);
+		if (!isNaN(val)) {
+			const clamped = Math.min(maxScore, Math.max(0, val));
+			store.setGrade(student, clamped);
+			if (clamped !== val) input.value = String(clamped);
+		}
 	}
 </script>
 
