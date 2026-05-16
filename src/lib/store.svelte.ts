@@ -1,31 +1,9 @@
 import type { Score, Grades, Assignment, View } from '$lib/types';
 
 const DEFAULT_ROSTER = [
-	'Alice Johnson',
-	'Ben Martinez',
-	'Clara Smith',
-	'David Lee',
-	'Emma Wilson',
-	'Frank Davis',
-	'Grace Brown',
-	'Henry Taylor',
-	'Isla Anderson',
-	'Jack Thomas',
-	'Kate Jackson',
-	'Liam White',
-	'Mia Harris',
-	'Noah Martin',
-	'Olivia Garcia',
-	'Peter Robinson',
-	'Quinn Clark',
-	'Ruby Lewis',
-	'Sam Walker',
-	'Tina Hall',
-	'Uma Allen',
-	'Victor Young',
-	'Wendy King',
-	'Xavier Scott',
-	'Yara Green'
+	'Student 1',
+	'Student 2',
+	'Student 3',
 ];
 
 class GradingStore {
