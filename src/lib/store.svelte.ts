@@ -1,10 +1,6 @@
 import type { Score, Grades, Assignment, View } from '$lib/types';
 
-const DEFAULT_ROSTER = [
-	'Student 1',
-	'Student 2',
-	'Student 3',
-];
+const DEFAULT_ROSTER = ['Student 1', 'Student 2', 'Student 3'];
 
 class GradingStore {
 	view = $state<View>('home');
