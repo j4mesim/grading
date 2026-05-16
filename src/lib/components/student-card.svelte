@@ -1,26 +1,49 @@
 <script lang="ts">
 	import { store } from '$lib/store.svelte';
-	import { SCORES } from '$lib/types';
+	import { scoreBg, scoreColor } from '$lib/utils';
 
 	let { student }: { student: string } = $props();
+
 	let score = $derived(store.current?.grades[student] ?? null);
-	let cardBg = $derived(score !== null ? SCORES[score].bg : 'white');
+	let maxScore = $derived(store.current?.maxScore ?? 2);
+	let useButtons = $derived(maxScore <= 5);
+	let bg = $derived(scoreBg(score, maxScore));
+	let buttons = $derived(Array.from({ length: maxScore + 1 }, (_, i) => i));
+
+	function increment() {
+		if (score === null) store.setGrade(student, 0);
+		else if (score < maxScore) store.setGrade(student, score + 1);
+	}
+
+	function decrement() {
+		if (score === null || score === 0) return;
+		store.setGrade(student, score - 1);
+	}
 </script>
 
-<div class="card" style="background: {cardBg}">
+<div class="card" style="background: {bg}">
 	<span class="student-name">{student}</span>
-	<div class="btns">
-		{#each SCORES as s (s.value)}
-			<button
-				class="btn"
-				class:selected={score === s.value}
-				style="--c: {s.color}"
-				onclick={() => store.toggleGrade(student, s.value)}
-			>
-				{s.value}
-			</button>
-		{/each}
-	</div>
+
+	{#if useButtons}
+		<div class="btns">
+			{#each buttons as s (s)}
+				<button
+					class="btn"
+					class:selected={score === s}
+					style="--c: {scoreColor(s, maxScore)}"
+					onclick={() => store.toggleGrade(student, s)}
+				>
+					{s}
+				</button>
+			{/each}
+		</div>
+	{:else}
+		<div class="stepper">
+			<button class="step" onclick={decrement} disabled={score === null || score === 0}>−</button>
+			<span class="step-val" class:ungraded={score === null}>{score ?? '—'}</span>
+			<button class="step" onclick={increment} disabled={score === maxScore}>+</button>
+		</div>
+	{/if}
 </div>
 
 <style>
@@ -36,26 +59,27 @@
 		gap: 10px;
 	}
 
-	/* .student-name comes from app.css */
+	/* .student-name from app.css */
 
 	.btns {
 		display: flex;
-		gap: 6px;
+		gap: 5px;
 		flex-shrink: 0;
 	}
 
 	.btn {
-		width: 46px;
+		min-width: 40px;
 		height: 40px;
 		border: 1.5px solid var(--gray-200);
 		border-radius: 9px;
 		background: white;
-		font-size: 16px;
+		font-size: 15px;
 		font-weight: 700;
 		color: var(--gray-400);
 		cursor: pointer;
 		transition: all 0.1s;
 		font-family: inherit;
+		padding: 0 6px;
 	}
 
 	.btn:active {
@@ -66,5 +90,51 @@
 		background: var(--c);
 		border-color: var(--c);
 		color: white;
+	}
+
+	.stepper {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		flex-shrink: 0;
+	}
+
+	.step {
+		width: 40px;
+		height: 40px;
+		border: 1.5px solid var(--gray-200);
+		border-radius: 9px;
+		background: white;
+		font-size: 20px;
+		font-weight: 400;
+		color: var(--gray-500);
+		cursor: pointer;
+		transition: all 0.1s;
+		font-family: inherit;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.step:disabled {
+		color: var(--gray-200);
+		cursor: default;
+	}
+
+	.step:not(:disabled):active {
+		transform: scale(0.9);
+		background: var(--gray-100);
+	}
+
+	.step-val {
+		min-width: 44px;
+		text-align: center;
+		font-size: 17px;
+		font-weight: 700;
+		color: var(--gray-900);
+	}
+
+	.step-val.ungraded {
+		color: var(--gray-400);
 	}
 </style>

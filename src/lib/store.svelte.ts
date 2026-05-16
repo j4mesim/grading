@@ -27,12 +27,13 @@ class GradingStore {
 		if (c) this.current = JSON.parse(c);
 	}
 
-	startGrading(name: string) {
+	startGrading(name: string, maxScore: number) {
 		const grades: Grades = Object.fromEntries(this.roster.map((s) => [s, null]));
 		this.current = {
 			id: Date.now().toString(),
 			name,
 			date: new Date().toLocaleDateString(),
+			maxScore,
 			grades
 		};
 		localStorage.setItem('grader-current', JSON.stringify(this.current));
@@ -48,9 +49,17 @@ class GradingStore {
 		localStorage.removeItem('grader-current');
 	}
 
+	// Button mode: tapping the active score deselects it
 	toggleGrade(student: string, score: Score) {
 		if (!this.current) return;
 		this.current.grades[student] = this.current.grades[student] === score ? null : score;
+		localStorage.setItem('grader-current', JSON.stringify(this.current));
+	}
+
+	// Stepper mode: set score directly without toggle
+	setGrade(student: string, score: Score | null) {
+		if (!this.current) return;
+		this.current.grades[student] = score;
 		localStorage.setItem('grader-current', JSON.stringify(this.current));
 	}
 
@@ -83,11 +92,11 @@ class GradingStore {
 
 	getGradeText(): string {
 		if (!this.summaryAssignment) return '';
-		const { name, date, grades } = this.summaryAssignment;
+		const { name, date, maxScore, grades } = this.summaryAssignment;
 		return [
-			`${name} — ${date}`,
+			`${name} — ${date} (out of ${maxScore})`,
 			'',
-			...Object.entries(grades).map(([n, s]) => `${n}: ${s ?? '—'}`)
+			...Object.entries(grades).map(([n, s]) => `${n}: ${s ?? '—'} / ${maxScore}`)
 		].join('\n');
 	}
 }

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { store } from '$lib/store.svelte';
-	import { gradeInfo } from '$lib/utils';
-	import { SCORES } from '$lib/types';
+	import { gradeInfo, scoreColor } from '$lib/utils';
 	import AppHeader from '$lib/components/app-header.svelte';
 
 	let info = $derived(store.summaryAssignment ? gradeInfo(store.summaryAssignment.grades) : null);
@@ -18,6 +17,7 @@
 
 {#if store.summaryAssignment && info}
 	{@const assignment = store.summaryAssignment}
+	{@const maxScore = assignment.maxScore ?? 2}
 	<div class="page">
 		<AppHeader title={assignment.name}>
 			{#snippet left()}
@@ -30,22 +30,21 @@
 
 		<div class="content">
 			<div class="grid">
-				<div class="tile red">
-					<div class="num">{info.zero}</div>
-					<div class="lbl">scored 0</div>
+				<div class="tile accent wide">
+					<div class="num">
+						{info.avg !== null ? info.avg.toFixed(1) : '—'}
+						<span class="denom">/ {maxScore}</span>
+					</div>
+					<div class="lbl">class average</div>
 				</div>
-				<div class="tile amber">
-					<div class="num">{info.one}</div>
-					<div class="lbl">scored 1</div>
-				</div>
-				<div class="tile green">
-					<div class="num">{info.two}</div>
-					<div class="lbl">scored 2</div>
+				<div class="tile gray">
+					<div class="num">{info.graded}</div>
+					<div class="lbl">graded</div>
 				</div>
 				{#if info.ungraded > 0}
-					<div class="tile gray wide">
+					<div class="tile red">
 						<div class="num">{info.ungraded}</div>
-						<div class="lbl">not graded</div>
+						<div class="lbl">missing</div>
 					</div>
 				{/if}
 			</div>
@@ -58,7 +57,10 @@
 			{#each Object.entries(assignment.grades) as [name, score] (name)}
 				<div class="breakdown-row">
 					<span class="student-name">{name}</span>
-					<span class="pill" style="background: {score !== null ? SCORES[score].color : '#d1d5db'}">
+					<span
+						class="pill"
+						style="background: {score !== null ? scoreColor(score, maxScore) : '#d1d5db'}"
+					>
 						{score ?? '—'}
 					</span>
 				</div>
@@ -76,7 +78,7 @@
 
 	.grid {
 		display: grid;
-		grid-template-columns: 1fr 1fr 1fr;
+		grid-template-columns: 1fr 1fr;
 		gap: 10px;
 		margin-bottom: 16px;
 	}
@@ -87,20 +89,18 @@
 		text-align: center;
 	}
 
-	.tile.red {
-		background: var(--bg-score-0);
+	.tile.wide {
+		grid-column: 1 / -1;
 	}
-	.tile.amber {
-		background: var(--bg-score-1);
-	}
-	.tile.green {
-		background: var(--bg-score-2);
+
+	.tile.accent {
+		background: #eef2ff;
 	}
 	.tile.gray {
 		background: var(--gray-100);
 	}
-	.tile.wide {
-		grid-column: 1 / -1;
+	.tile.red {
+		background: var(--bg-score-0);
 	}
 
 	.num {
@@ -108,19 +108,23 @@
 		font-weight: 700;
 		line-height: 1;
 		margin-bottom: 4px;
+		color: var(--gray-900);
 	}
 
-	.tile.red .num {
-		color: var(--score-0);
-	}
-	.tile.amber .num {
-		color: var(--score-1);
-	}
-	.tile.green .num {
-		color: var(--score-2);
+	.tile.accent .num {
+		color: var(--accent);
 	}
 	.tile.gray .num {
 		color: var(--gray-500);
+	}
+	.tile.red .num {
+		color: var(--score-0);
+	}
+
+	.denom {
+		font-size: 16px;
+		font-weight: 500;
+		color: var(--gray-400);
 	}
 
 	.lbl {
@@ -158,7 +162,7 @@
 		margin-bottom: 6px;
 	}
 
-	/* .student-name comes from app.css */
+	/* .student-name from app.css */
 
 	.pill {
 		font-size: 13px;
@@ -166,7 +170,7 @@
 		padding: 3px 10px;
 		border-radius: 100px;
 		color: white;
-		min-width: 28px;
+		min-width: 36px;
 		text-align: center;
 		flex-shrink: 0;
 	}

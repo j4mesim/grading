@@ -5,11 +5,12 @@
 	import AssignmentRow from '$lib/components/assignment-row.svelte';
 
 	let assignmentInput = $state('');
+	let maxScore = $state(2);
 
 	function startGrading() {
 		const name = assignmentInput.trim();
 		if (!name) return;
-		store.startGrading(name);
+		store.startGrading(name, Math.min(100, Math.max(1, maxScore)));
 		assignmentInput = '';
 	}
 </script>
@@ -32,6 +33,17 @@
 					placeholder="Assignment name…"
 					onkeydown={(e) => e.key === 'Enter' && startGrading()}
 				/>
+				<div class="max-score-row">
+					<span class="max-score-label">Points possible</span>
+					<input
+						class="max-score-input"
+						type="number"
+						inputmode="numeric"
+						min="1"
+						max="100"
+						bind:value={maxScore}
+					/>
+				</div>
 				<button class="primary-btn" onclick={startGrading} disabled={!assignmentInput.trim()}>
 					Start Grading
 				</button>
@@ -59,5 +71,37 @@
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
+	}
+
+	.max-score-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 2px;
+	}
+
+	.max-score-label {
+		font-size: 14px;
+		color: var(--gray-500);
+		font-weight: 500;
+	}
+
+	.max-score-input {
+		width: 72px;
+		height: 40px;
+		border: 1.5px solid var(--gray-200);
+		border-radius: 8px;
+		padding: 0 10px;
+		font-size: 16px;
+		font-family: inherit;
+		font-weight: 600;
+		color: var(--gray-900);
+		text-align: center;
+		outline: none;
+		transition: border-color 0.15s;
+	}
+
+	.max-score-input:focus {
+		border-color: var(--accent);
 	}
 </style>

@@ -5,6 +5,8 @@
 
 	let { assignment }: { assignment: Assignment } = $props();
 	let info = $derived(gradeInfo(assignment.grades));
+	let maxScore = $derived(assignment.maxScore ?? 2);
+	let avgDisplay = $derived(info.avg !== null ? info.avg.toFixed(1) : null);
 </script>
 
 <button class="row" onclick={() => store.viewSummary(assignment.id)}>
@@ -13,11 +15,12 @@
 		<span class="date">{assignment.date}</span>
 	</div>
 	<div class="chips">
-		<span class="chip red">{info.zero} &times; 0</span>
-		<span class="chip amber">{info.one} &times; 1</span>
-		<span class="chip green">{info.two} &times; 2</span>
+		{#if avgDisplay !== null}
+			<span class="chip accent">avg {avgDisplay} / {maxScore}</span>
+		{/if}
+		<span class="chip gray">{info.graded} graded</span>
 		{#if info.ungraded > 0}
-			<span class="chip gray">{info.ungraded} missing</span>
+			<span class="chip missing">{info.ungraded} missing</span>
 		{/if}
 	</div>
 </button>
@@ -74,23 +77,18 @@
 		border-radius: 100px;
 	}
 
-	.chip.red {
-		background: var(--bg-score-0);
-		color: var(--score-0);
-	}
-
-	.chip.amber {
-		background: var(--bg-score-1);
-		color: var(--score-1);
-	}
-
-	.chip.green {
-		background: var(--bg-score-2);
-		color: var(--score-2);
+	.chip.accent {
+		background: #eef2ff;
+		color: var(--accent);
 	}
 
 	.chip.gray {
 		background: var(--gray-100);
 		color: var(--gray-500);
+	}
+
+	.chip.missing {
+		background: var(--bg-score-0);
+		color: var(--score-0);
 	}
 </style>
