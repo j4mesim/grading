@@ -1,42 +1,37 @@
-# sv
+# Grade Checker
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+[![CI](https://github.com/j4mesim/grading/actions/workflows/ci.yml/badge.svg)](https://github.com/j4mesim/grading/actions/workflows/ci.yml)
 
-## Creating a project
+A mobile-first grading tool for teachers. Enter scores for your class roster assignment by assignment, see a summary with the class average, and copy all grades to your clipboard in one tap.
 
-If you're seeing this, you've probably already done this step. Congrats!
+**Live app:** [grading.j4mesmcdonald.workers.dev](https://grading.j4mesmcdonald.workers.dev/)
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## Features
 
-To recreate this project with the same configuration:
+- Manage a class roster (add/remove students)
+- Name an assignment, set max points, and tap through each student's score
+- Progress bar while grading so you can see how far you are
+- Summary view: class average, graded vs. missing count, per-student breakdown
+- Copy grades to clipboard as plain text (paste straight into a spreadsheet or email)
+- Resume an in-progress grading session if you close the tab
 
-```sh
-# recreate this project
-bun x sv@0.15.3 create --template minimal --types ts --add prettier eslint vitest="usages:unit,component" playwright --install bun my-app
-```
+**No account, no server.** All data lives in your browser's `localStorage` — nothing leaves your device.
 
-## Developing
+## Stack
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+- [SvelteKit](https://kit.svelte.dev/) + Svelte 5
+- Deployed to [Cloudflare Workers](https://workers.cloudflare.com/) via `@sveltejs/adapter-cloudflare`
 
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
+## Running locally
 
 ```sh
-npm run build
+bun install
+bun run dev
 ```
 
-You can preview the production build with `npm run preview`.
+## Deploying
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```sh
+bun run build
+bunx wrangler deploy
+```
