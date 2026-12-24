@@ -1,10 +1,18 @@
 # Grade Checker
 
+[![license](https://img.shields.io/github/license/j4mesim/grading.svg)](LICENSE)
 [![CI](https://github.com/j4mesim/grading/actions/workflows/ci.yml/badge.svg)](https://github.com/j4mesim/grading/actions/workflows/ci.yml)
 
 A mobile-first grading tool for teachers. Enter scores for your class roster assignment by assignment, see a summary with the class average, and copy all grades to your clipboard in one tap.
 
 **Live app:** [grading.j4mesmcdonald.workers.dev](https://grading.j4mesmcdonald.workers.dev/)
+
+## Limitations
+
+- **One browser on one device.** Grades are kept only in its `localStorage`. There is no sync, backup or account.
+- **Clearing the browser's data deletes every grade.** Copy them out first.
+- **One class roster.**
+- **No automated tests.** CI only checks types and lint.
 
 ## Features
 
