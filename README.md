@@ -1,5 +1,6 @@
 # Grade Checker
 
+[![release](https://img.shields.io/github/v/release/j4mesim/grading.svg)](https://github.com/j4mesim/grading/releases)
 [![license](https://img.shields.io/github/license/j4mesim/grading.svg)](LICENSE)
 [![CI](https://github.com/j4mesim/grading/actions/workflows/ci.yml/badge.svg)](https://github.com/j4mesim/grading/actions/workflows/ci.yml)
 
